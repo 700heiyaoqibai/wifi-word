@@ -18,6 +18,10 @@ if (length < 1 || length > 20 || WORD.trim().length === 0) {
 if (WORD.trim().includes(" ")) {
   throw new Error("entry.txt must be a single word");
 }
+// One word also means letters only: no digits, no punctuation tricks.
+if (!/^[A-Za-z]+$/.test(WORD.trim())) {
+  throw new Error("entry.txt must be one plain word");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
